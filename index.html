@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outlook Summarize Mockup A</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --app-bg: #f1f5f9;
+      --window: #ffffff;
+      --pane: #f7f8fa;
+      --pane-2: #fbfbfc;
+      --line: #e2e5e9;
+      --line-soft: #eef0f2;
+      --text: #1f1f1f;
+      --muted: #605e5c;
+      --muted-2: #8a8886;
+      --blue: #0f6cbd;
+      --blue-2: #115ea3;
+      --blue-soft: #e8f3ff;
+      --green: #059669;
+      --red: #d13438;
+      --copilot-a: #5b5ce6;
+      --copilot-b: #a84de0;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--app-bg);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .window {
+      width: min(1600px, calc(100vw - 32px));
+      height: min(920px, calc(100vh - 32px));
+      background: var(--window);
+      border: 1px solid #d6d9dd;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 40px 30px 48px 1fr;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 auto;
+    }
+
+    .icon.fill { fill: currentColor; stroke: none; }
+    .icon.stroke-1 { stroke-width: 1.5; }
+    .icon.sm { width: 14px; height: 14px; }
+    .icon.xs { width: 12px; height: 12px; }
+    .icon.lg { width: 18px; height: 18px; }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 170px minmax(340px, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 0 12px 0 8px;
+      border-bottom: 1px solid var(--line);
+      background: #f7f8fa;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #252423;
+    }
+
+    .top-icon {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      color: #5d5a58;
+      position: relative;
+    }
+
+    .search {
+      height: 28px;
+      border: 1px solid #d1d7dd;
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      color: #605e5c;
+      font-size: 12px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #605e5c;
+      font-size: 12px;
+    }
+
+    .bell-wrap {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .bell-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 1px solid #fff;
+    }
+
+    .avatar-top {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7b61ff 0%, #6a5af9 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #444;
+    }
+
+    .switch {
+      width: 32px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--blue);
+      position: relative;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      right: 2px;
+      top: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .tabbar {
+      display: flex;
+      align-items: end;
+      gap: 18px;
+      padding: 0 16px 0 72px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .tab {
+      height: 29px;
+      display: flex;
+      align-items: center;
+      color: #444;
+      position: relative;
+    }
+
+    .tab.active {
+      color: #111;
+      font-weight: 600;
+    }
+
+    .tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 1px;
+    }
+
+    .ribbon {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 0 10px 0 70px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ribbon-btn {
+      height: 40px;
+      min-width: 56px;
+      padding: 4px 8px 3px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: #323130;
+      font-size: 10.5px;
+      line-height: 1.1;
+    }
+
+    .ribbon-btn .icon {
+      width: 15px;
+      height: 15px;
+      color: #555351;
+    }
+
+    .ribbon-btn.primary {
+      height: 32px;
+      min-width: 106px;
+      border-radius: 18px;
+      padding: 0 14px;
+      margin-right: 8px;
+      background: var(--blue);
+      color: #fff;
+      flex-direction: row;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .ribbon-btn.primary .icon { color: #fff; }
+
+    .ribbon-sep {
+      width: 1px;
+      height: 28px;
+      background: var(--line);
+      margin: 0 4px;
+      flex: 0 0 auto;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 46px 246px 328px minmax(700px, 1fr);
+      min-height: 0;
+    }
+
+    .rail {
+      background: #fbfbfc;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 0 12px;
+    }
+
+    .rail-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rail-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: #605e5c;
+      position: relative;
+    }
+
+    .rail-btn.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .rail-btn.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      bottom: 5px;
+      width: 2px;
+      background: var(--blue);
+      border-radius: 1px;
+    }
+
+    .folders {
+      background: var(--pane);
+      border-right: 1px solid var(--line);
+      overflow: auto;
+      padding: 10px 8px 8px;
+      font-size: 13px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      color: #323130;
+      font-weight: 600;
+    }
+
+    .folder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      margin-bottom: 8px;
+    }
+
+    .folder-row,
+    .folder-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 28px;
+      padding: 0 8px;
+      border-radius: 4px;
+      color: #323130;
+      gap: 8px;
+    }
+
+    .folder-row.active {
+      background: var(--blue-soft);
+      color: #0f548c;
+      font-weight: 600;
+    }
+
+    .folder-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .folder-row .icon,
+    .section-title .icon,
+    .folder-link .icon {
+      width: 13px;
+      height: 13px;
+      color: #6a6866;
+      flex: 0 0 auto;
+    }
+
+    .folder-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .count {
+      font-size: 12px;
+      color: #444;
+      flex: 0 0 auto;
+    }
+
+    .account-address {
+      margin: 6px 8px 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      color: #605e5c;
+      font-size: 12px;
+    }
+
+    .folder-link {
+      justify-content: flex-start;
+      color: var(--blue);
+      padding-top: 4px;
+    }
+
+    .list-pane {
+      background: #fff;
+      border-right: 1px solid var(--line);
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .list-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px 6px;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 13px;
+    }
+
+    .focus-tabs {
+      display: flex;
+      align-items: end;
+      gap: 16px;
+      color: #444;
+    }
+
+    .focus-tab {
+      position: relative;
+      padding-bottom: 5px;
+    }
+
+    .focus-tab.active {
+      color: #111;
+      font-weight: 600;
+    }
+
+    .focus-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 1px;
+    }
+
+    .list-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #605e5c;
+    }
+
+    .group-label {
+      padding: 10px 12px 7px;
+      font-size: 12px;
+      color: #605e5c;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .mail-list {
+      min-height: 0;
+      overflow: auto;
+    }
+
+    .mail-item {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      gap: 10px;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line-soft);
+      position: relative;
+      background: #fff;
+    }
+
+    .mail-item.selected {
+      background: #f8fbff;
+    }
+
+    .mail-item.selected::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--blue);
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6474f6 0%, #8d5de9 100%);
+      margin-top: 1px;
+    }
+
+    .avatar.green { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+    .avatar.orange { background: linear-gradient(135deg, #c2410c 0%, #fb923c 100%); }
+    .avatar.gray { background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%); }
+    .avatar.blue { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); }
+
+    .mail-body {
+      min-width: 0;
+      font-size: 12px;
+    }
+
+    .mail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .sender {
+      color: #111;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    .mail-date {
+      color: #605e5c;
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    .subject-line {
+      color: #323130;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .preview {
+      color: #605e5c;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mail-meta {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #7a7876;
+      font-size: 11px;
+    }
+
+    .mail-meta .icon { width: 12px; height: 12px; }
+
+    .reading-pane {
+      background: #fff;
+      overflow: auto;
+      padding: 18px 24px 22px;
+    }
+
+    .reading-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .subject {
+      font-size: 28px;
+      line-height: 1.18;
+      font-weight: 700;
+      margin: 0 0 18px;
+      color: #111;
+    }
+
+    .summary-header {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .copilot-chip {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, var(--copilot-a) 0%, var(--copilot-b) 100%);
+      position: relative;
+      margin-top: 1px;
+    }
+
+    .copilot-chip::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.96);
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+
+    .copilot-chip::after {
+      content: "";
+      position: absolute;
+      right: 3px;
+      top: 3px;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .summary-title {
+      font-size: 15px;
+      font-weight: 400;
+      color: #111;
+    }
+
+    .summary-tools {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #605e5c;
+    }
+
+    .summary-content {
+      padding-left: 32px;
+      color: #323130;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .summary-content p {
+      margin: 0 0 10px;
+      max-width: 760px;
+    }
+
+    .summary-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 10px 32px;
+    }
+
+    .pill {
+      height: 30px;
+      padding: 0 14px;
+      border: 1px solid #d2d8df;
+      border-radius: 16px;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #323130;
+      font-size: 13px;
+    }
+
+    .summary-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 2px 0 12px 32px;
+      font-size: 12px;
+      color: #8a8886;
+    }
+
+    .summary-foot-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .local-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 6px;
+      padding: 6px 12px;
+      color: #047857;
+      font-weight: 600;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .summary-feedback {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #605e5c;
+      flex: 0 0 auto;
+    }
+
+    .summary-feedback .icon { width: 14px; height: 14px; }
+
+    .separator {
+      border-top: 1px solid var(--line);
+      margin: 10px 0 16px;
+    }
+
+    .message-header {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    .message-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6474f6 0%, #8d5de9 100%);
+      margin-top: 2px;
+    }
+
+    .message-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 2px;
+    }
+
+    .message-meta,
+    .to-line {
+      font-size: 13px;
+      color: #605e5c;
+      line-height: 1.45;
+    }
+
+    .message-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #605e5c;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .message-actions span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .message-date {
+      font-size: 12px;
+      color: #605e5c;
+      white-space: nowrap;
+      margin-top: 4px;
+    }
+
+    .email-body {
+      padding-left: 66px;
+      color: #323130;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .email-body p {
+      margin: 0 0 14px;
+      max-width: 760px;
+    }
+
+    .muted { color: var(--muted); }
+    .caret-down { color: #666; font-size: 12px; }
+    .hidden-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <svg class="hidden-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M15.5 18h-7l1.1-1.4c.4-.5.7-1.2.7-1.9v-3.2a3.7 3.7 0 0 1 7.4 0v3.2c0 .7.2 1.4.7 1.9L19.5 18z"/><path d="M10.5 19.2a1.8 1.8 0 0 0 3 0"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.5v1.6M12 17.9v1.6M4.5 12h1.6M17.9 12h1.6M6.8 6.8l1.2 1.2M16 16l1.2 1.2M17.2 6.8L16 8M8 16l-1.2 1.2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M6.5 8.5l5.5 4.5 5.5-4.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="13" rx="2"/><path d="M8 4.5v3M16 4.5v3M5 10h14"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="10" r="2.6"/><path d="M4.8 17.5c.8-2 2.5-3.1 4.2-3.1s3.4 1.1 4.2 3.1"/><circle cx="16.8" cy="9.2" r="2.2"/><path d="M15 14.3c1.4.2 2.6 1.2 3.2 2.7"/></symbol>
+    <symbol id="i-apps" viewBox="0 0 24 24"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M5 7.5h14l-1.1 8.5H6.1z"/><path d="M8 12.5h2l1 1.6h2L14 12.5h2"/></symbol>
+    <symbol id="i-sent" viewBox="0 0 24 24"><path d="M5 18l14-6L5 6l2 6-2 6z"/><path d="M7 12h6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M7 7h10l-.7 11H7.7z"/><path d="M9.5 7V5.5h5V7M5.5 7h13"/></symbol>
+    <symbol id="i-draft" viewBox="0 0 24 24"><path d="M6 18h12"/><path d="M7 16l8.8-8.8 1.8 1.8L8.8 17.8 7 18z"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M5 7h14v3H5z"/><path d="M6 10h12v8H6z"/><path d="M10 13h4"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12A7.5 7.5 0 1 0 7 6.4"/><path d="M4.5 7v5h5"/><path d="M12 8.5v4l2.7 1.8"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 5l7 13H5z"/><path d="M12 10v4"/><circle cx="12" cy="16.8" r=".7" class="fill"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M7 5.5h8l3 3V18H7z"/><path d="M15 5.5V9h3"/><path d="M9.5 12h5M9.5 15h5"/></symbol>
+    <symbol id="i-outbox" viewBox="0 0 24 24"><path d="M12 6v8"/><path d="M8.5 10.5L12 7l3.5 3.5"/><path d="M6 14h12v4H6z"/></symbol>
+    <symbol id="i-search-folder" viewBox="0 0 24 24"><path d="M4.5 8.5h6l1.5 1.7H19v8.3H4.5z"/><circle cx="15.5" cy="15" r="2.2"/><path d="M17.1 16.6l1.7 1.7"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M5.5 8.5l6.5-3 6.5 3-6.5 3z"/><path d="M5.5 8.5v7l6.5 3 6.5-3v-7"/><path d="M12 11.5v7"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+    <symbol id="i-new-mail" viewBox="0 0 24 24"><rect x="4" y="7" width="12" height="10" rx="2"/><path d="M6.3 9.2l3.7 3 3.7-3"/><path d="M19 8v6M16 11h6"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M7 18V6.5h8l2 2V18z"/><path d="M9 10h6M9 13h6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M6 7.5h12v8H11l-3.5 2v-2H6z"/></symbol>
+    <symbol id="i-teams" viewBox="0 0 24 24"><path d="M5 8h10v10H5z"/><path d="M9.5 10v5M7.5 10h4"/><circle cx="18" cy="9" r="2"/><path d="M15.8 15.5c.4-1.5 1.3-2.3 2.2-2.3.9 0 1.8.8 2.2 2.3"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M7 19V5.5"/><path d="M8 6h8l-1.5 3L16 12H8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 6.5l6 2-1.8 3.1 2.1 2.1-1.2 1.2-2.1-2.1L9 14.5z"/><path d="M11.5 14.5L9 19"/></symbol>
+    <symbol id="i-snooze" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 8.7v3.9l2.6 1.5"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M7 12h10"/><path d="M13.5 8.5L17 12l-3.5 3.5"/><rect x="4" y="7" width="12" height="10" rx="2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M5.5 11.5l6-6h6.5v6.5l-6 6z"/><circle cx="15.5" cy="8.5" r="1" class="fill"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 9H5V6"/><path d="M5 9c1.5-2 4.1-3 6.9-3 4.4 0 7.6 2.8 7.6 6.8"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="9" height="10" rx="1.5"/><path d="M6 15V6.5A1.5 1.5 0 0 1 7.5 5H15"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M9 12.5l5.4-5.4a2.6 2.6 0 1 1 3.7 3.7l-7.2 7.2a4 4 0 0 1-5.7-5.7l6.6-6.6"/></symbol>
+    <symbol id="i-thumbs-up" viewBox="0 0 24 24"><path d="M10 21H6.5v-8H10z"/><path d="M10 13l2.6-6.2a1.6 1.6 0 0 1 3 .7v1.8h2.8a1.8 1.8 0 0 1 1.8 2l-.6 5a2 2 0 0 1-2 1.7H10"/></symbol>
+    <symbol id="i-thumbs-down" viewBox="0 0 24 24"><path d="M10 3H6.5v8H10z"/><path d="M10 11l2.6 6.2a1.6 1.6 0 0 0 3-.7v-1.8h2.8a1.8 1.8 0 0 0 1.8-2l-.6-5a2 2 0 0 0-2-1.7H10"/></symbol>
+    <symbol id="i-person-add" viewBox="0 0 24 24"><circle cx="10" cy="9" r="3"/><path d="M4.5 18c1.1-2.5 3.1-3.8 5.5-3.8s4.4 1.3 5.5 3.8"/><path d="M18 8v6M15 11h6"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 8L5 12l5 4"/><path d="M6 12h8.2a4.3 4.3 0 0 1 4.3 4.3"/></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="M14 8l5 4-5 4"/><path d="M18 12H9.8A4.3 4.3 0 0 0 5.5 16.3"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6.5" cy="12" r="1.2" class="fill"/><circle cx="12" cy="12" r="1.2" class="fill"/><circle cx="17.5" cy="12" r="1.2" class="fill"/></symbol>
+    <symbol id="i-check-square" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2"/><path d="M9 12.1l2 2 4-4"/></symbol>
+    <symbol id="i-lines" viewBox="0 0 24 24"><path d="M6 8h12M6 12h12M6 16h12"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 6v12"/><path d="M5.5 8.5L8 6l2.5 2.5"/><path d="M16 18V6"/><path d="M13.5 15.5L16 18l2.5-2.5"/></symbol>
+  </svg>
+
+  <div class="window">
+    <div class="topbar">
+      <div class="brand">
+        <div class="top-icon"><svg class="icon"><use href="#i-menu"></use></svg></div>
+        <div>Outlook</div>
+      </div>
+      <div class="search">
+        <svg class="icon sm"><use href="#i-search"></use></svg>
+        <span>Search or ask Copilot</span>
+      </div>
+      <div class="top-actions">
+        <div class="bell-wrap">
+          <svg class="icon sm"><use href="#i-bell"></use></svg>
+          <span class="bell-badge"></span>
+        </div>
+        <svg class="icon sm"><use href="#i-gear"></use></svg>
+        <div class="avatar-top">BK</div>
+        <div class="toggle-wrap">
+          <span>New Outlook</span>
+          <div class="switch"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabbar">
+      <div class="tab">File</div>
+      <div class="tab active">Home</div>
+      <div class="tab">View</div>
+      <div class="tab">Help</div>
+    </div>
+
+    <div class="ribbon">
+      <div class="ribbon-btn primary">
+        <svg class="icon"><use href="#i-new-mail"></use></svg>
+        <span>New mail</span>
+        <svg class="icon xs"><use href="#i-chevron-down"></use></svg>
+      </div>
+      <div class="ribbon-btn"><svg class="icon"><use href="#i-trash"></use></svg><span>Delete ▼</span></div>
+      <div class="ribbon-btn"><svg class="icon"><use href="#i-archive"></use></svg><span>Archive</span></div>
+      <div class="ribbon-btn"><svg class="icon"><use href="#i-report"></use></svg><span>Report ▼</span></div>
+      <div class="ribbon-btn"><svg class="icon"><use href="#i-chat"></use></svg><span>Chat ▼</span></div>
+      <div class="ribbon-btn"><svg class="icon"><use href="#i-teams"></use></svg><span>Share to Teams</span></div>
+      <div class="ribbon-btn"><svg class="icon"><use href="#i-flag"></use></svg><span>Flag/Unflag ▼</span></div>
+      <div class="ribbon-btn"><svg class="icon"><use href="#i-pin"></use></svg><span>Pin/Unpin</span></div>
+      <div class="ribbon-btn"><svg class="icon"><use href="#i-snooze"></use></svg><span>Snooze ▼</span></div>
+      <div class="ribbon-sep"></div>
+      <div class="ribbon-btn"><svg class="icon"><use href="#i-move"></use></svg><span>Move</span></div>
+      <div class="ribbon-btn"><svg class="icon"><use href="#i-tag"></use></svg><span>Categorize</span></div>
+      <div class="ribbon-btn"><svg class="icon"><use href="#i-undo"></use></svg><span>Undo</span></div>
+      <div class="ribbon-btn"><svg class="icon"><use href="#i-more"></use></svg><span>...</span></div>
+    </div>
+
+    <div class="shell">
+      <div class="rail">
+        <div class="rail-stack">
+          <div class="rail-btn active"><svg class="icon"><use href="#i-mail"></use></svg></div>
+          <div class="rail-btn"><svg class="icon"><use href="#i-calendar"></use></svg></div>
+          <div class="rail-btn"><svg class="icon"><use href="#i-people"></use></svg></div>
+          <div class="rail-btn"><svg class="icon"><use href="#i-apps"></use></svg></div>
+        </div>
+        <div class="rail-stack">
+          <div class="rail-btn"><svg class="icon"><use href="#i-gear"></use></svg></div>
+        </div>
+      </div>
+
+      <div class="folders">
+        <div class="section-title">
+          <svg class="icon xs"><use href="#i-chevron-down"></use></svg>
+          <span>Favorites</span>
+        </div>
+        <div class="folder-list">
+          <div class="folder-row active">
+            <div class="folder-left"><svg class="icon"><use href="#i-inbox"></use></svg><span class="folder-name">Inbox</span></div>
+            <span class="count">12</span>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-sent"></use></svg><span class="folder-name">Sent Items</span></div>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-trash"></use></svg><span class="folder-name">Deleted Items</span></div>
+            <span class="count">3</span>
+          </div>
+        </div>
+
+        <div class="account-address">brenna@northstarstudio.com</div>
+        <div class="folder-list">
+          <div class="folder-row active">
+            <div class="folder-left"><svg class="icon"><use href="#i-inbox"></use></svg><span class="folder-name">Inbox</span></div>
+            <span class="count">12</span>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-draft"></use></svg><span class="folder-name">Drafts</span></div>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-sent"></use></svg><span class="folder-name">Sent Items</span></div>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-trash"></use></svg><span class="folder-name">Deleted Items</span></div>
+            <span class="count">3</span>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-archive"></use></svg><span class="folder-name">Archive</span></div>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-history"></use></svg><span class="folder-name">Conversation History</span></div>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-warning"></use></svg><span class="folder-name">Junk Email</span></div>
+            <span class="count">4</span>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-note"></use></svg><span class="folder-name">Notes</span></div>
+            <span class="count">2</span>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-outbox"></use></svg><span class="folder-name">Outbox</span></div>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-lines"></use></svg><span class="folder-name">RSS Feeds</span></div>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-search-folder"></use></svg><span class="folder-name">Search Folders</span></div>
+          </div>
+          <div class="folder-row">
+            <div class="folder-left"><svg class="icon"><use href="#i-box"></use></svg><span class="folder-name">Online Archive</span></div>
+          </div>
+        </div>
+        <div class="folder-link">Go to Groups</div>
+        <div class="folder-link">Add account</div>
+      </div>
+
+      <div class="list-pane">
+        <div class="list-topbar">
+          <div class="focus-tabs">
+            <div class="focus-tab active">Focused</div>
+            <div class="focus-tab">Other</div>
+          </div>
+          <div class="list-tools">
+            <svg class="icon xs"><use href="#i-check-square"></use></svg>
+            <svg class="icon xs"><use href="#i-chevron-down"></use></svg>
+            <svg class="icon xs"><use href="#i-lines"></use></svg>
+            <svg class="icon xs"><use href="#i-sort"></use></svg>
+          </div>
+        </div>
+        <div class="group-label">Today</div>
+        <div class="mail-list">
+          <div class="mail-item selected">
+            <div class="avatar">AR</div>
+            <div class="mail-body">
+              <div class="mail-head">
+                <div class="sender">Alex Rivera</div>
+                <div class="mail-date">2:18 PM</div>
+              </div>
+              <div class="subject-line">Team Offsite Planning Update</div>
+              <div class="preview">Venue and dates are locked, and I need agenda topics and workshop ideas by Friday afternoon.</div>
+              <div class="mail-meta">
+                <svg class="icon"><use href="#i-paperclip"></use></svg>
+                <span>👍 4</span>
+                <span>💬 2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mail-item">
+            <div class="avatar green">MT</div>
+            <div class="mail-body">
+              <div class="mail-head">
+                <div class="sender">Mina Tran</div>
+                <div class="mail-date">11:07 AM</div>
+              </div>
+              <div class="subject-line">Q3 launch narrative draft</div>
+              <div class="preview">Sharing the revised positioning outline before tomorrow, including the updated customer proof points.</div>
+            </div>
+          </div>
+
+          <div class="mail-item">
+            <div class="avatar orange">JL</div>
+            <div class="mail-body">
+              <div class="mail-head">
+                <div class="sender">Jordan Lee</div>
+                <div class="mail-date">9:42 AM</div>
+              </div>
+              <div class="subject-line">Re: Budget approval for customer event</div>
+              <div class="preview">Finance approved the venue deposit and asked for the final attendee estimate by next Tuesday.</div>
+              <div class="mail-meta"><svg class="icon"><use href="#i-paperclip"></use></svg></div>
+            </div>
+          </div>
+
+          <div class="group-label">Last week</div>
+
+          <div class="mail-item">
+            <div class="avatar gray">SP</div>
+            <div class="mail-body">
+              <div class="mail-head">
+                <div class="sender">Sam Patel</div>
+                <div class="mail-date">Thu</div>
+              </div>
+              <div class="subject-line">Workshop facilitator list</div>
+              <div class="preview">I added two external moderators to the list and flagged the breakout session that still needs an owner.</div>
+            </div>
+          </div>
+
+          <div class="mail-item">
+            <div class="avatar blue">RC</div>
+            <div class="mail-body">
+              <div class="mail-head">
+                <div class="sender">Riley Chen</div>
+                <div class="mail-date">Wed</div>
+              </div>
+              <div class="subject-line">Travel blocks confirmed</div>
+              <div class="preview">The hotel has held the requested room block, and the booking code is ready to send to the team.</div>
+              <div class="mail-meta"><span>👍 3</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reading-pane">
+        <div class="reading-wrap">
+          <div class="subject">Team Offsite Planning Update</div>
+
+          <div class="summary-header">
+            <div class="copilot-chip"></div>
+            <div class="summary-title">Summary by Copilot</div>
+            <div class="summary-tools">
+              <svg class="icon sm"><use href="#i-copy"></use></svg>
+              <svg class="icon sm"><use href="#i-close"></use></svg>
+            </div>
+          </div>
+
+          <div class="summary-content">
+            <p>Alex confirms that the team offsite dates are now locked for mid July, with the event set for Tuesday, July 14 and Wednesday, July 15. The venue is booked at the Harbor Center Conference Hall downtown, and facilities confirmed room access, breakout space, and lunch service for both days.</p>
+            <p>The note calls out that travel guidance and hotel recommendations will go out after the attendee count is finalized. Alex wants everyone to review the draft schedule this week so the operations team can close the remaining logistics without another revision cycle.</p>
+            <p>The main ask is for the Design Team to send agenda topics, workshop ideas, and any speaker suggestions by end of week. Alex also highlights that the current plan favors hands on sessions, team discussion blocks, and one customer feedback review if the group has enough material.</p>
+            <p>The message reads as an execution update, not a change request. Most logistics are settled, and the open work is now agenda shaping and session planning.</p>
+          </div>
+
+          <div class="summary-actions">
+            <div class="pill">
+              <div class="copilot-chip" style="width:14px;height:14px;border-radius:4px;margin:0;"></div>
+              <span>Ask Copilot</span>
+            </div>
+          </div>
+
+          <div class="summary-footer">
+            <div class="summary-foot-left">
+              <span>AI-generated content may be incorrect</span>
+              <span class="local-indicator">✓ Ran locally on your Copilot+ PC, saving your credits for complex tasks</span>
+            </div>
+            <div class="summary-feedback">
+              <svg class="icon"><use href="#i-thumbs-up"></use></svg>
+              <svg class="icon"><use href="#i-thumbs-down"></use></svg>
+              <svg class="icon"><use href="#i-person-add"></use></svg>
+            </div>
+          </div>
+
+          <div class="separator"></div>
+
+          <div class="message-header">
+            <div class="message-avatar">AR</div>
+            <div>
+              <div class="message-name">Alex Rivera</div>
+              <div class="message-meta">alex.rivera@northstarstudio.com</div>
+              <div class="to-line">To: Design Team &lt;design-team@northstarstudio.com&gt;</div>
+              <div class="message-actions">
+                <span><svg class="icon xs"><use href="#i-reply"></use></svg>Reply</span>
+                <span><svg class="icon xs"><use href="#i-forward"></use></svg>Forward</span>
+                <span><svg class="icon xs"><use href="#i-more"></use></svg></span>
+              </div>
+            </div>
+            <div class="message-date">Tuesday, July 7 at 2:18 PM</div>
+          </div>
+
+          <div class="email-body">
+            <p>Hi Team,</p>
+            <p>Quick update on the offsite. Our dates are now confirmed for Tuesday, July 14 and Wednesday, July 15, and the Harbor Center Conference Hall downtown is fully booked for us.</p>
+            <p>We have the main room, two breakout spaces, and catering locked in for both days. Next up is shaping the agenda so we can send a final plan to the venue and operations partners.</p>
+            <p>Please send me your agenda topics, workshop ideas, and any speaker suggestions by end of week. I would especially love ideas for hands on sessions, cross-team collaboration blocks, and anything we should use to capture customer feedback.</p>
+            <p>I will send travel guidance and hotel recommendations once the attendee list is finalized.</p>
+            <p>Thanks,<br>Alex</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

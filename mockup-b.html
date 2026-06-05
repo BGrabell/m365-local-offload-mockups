@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outlook Summarize Mockup B</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --window: #ffffff;
+    --chrome: #fdfefe;
+    --border: #e3e8ef;
+    --border-strong: #d3d9e4;
+    --text: #1e293b;
+    --muted: #64748b;
+    --muted-2: #475569;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --copilot: #5b57d9;
+    --perk: #6366f1;
+    --rail: #f7f9fc;
+    --folder-bg: #fbfcfe;
+    --selected-mail: #f8fbff;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    padding: 14px;
+  }
+
+  .window {
+    width: 1320px;
+    height: 736px;
+    background: var(--window);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09);
+    display: grid;
+    grid-template-rows: 42px 30px 46px 1fr;
+  }
+
+  .topbar {
+    display: grid;
+    grid-template-columns: 196px 1fr 360px;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 0 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--chrome);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .hamburger {
+    width: 16px;
+    height: 12px;
+    position: relative;
+  }
+
+  .hamburger::before,
+  .hamburger::after,
+  .hamburger span {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.8px;
+    background: #475569;
+    border-radius: 999px;
+  }
+
+  .hamburger::before {
+    top: 0;
+  }
+
+  .hamburger span {
+    top: 5px;
+  }
+
+  .hamburger::after {
+    bottom: 0;
+  }
+
+  .search-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .search {
+    width: min(100%, 532px);
+    height: 29px;
+    border-radius: 999px;
+    background: #f6f8fb;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    color: #66758a;
+    font-size: 12px;
+  }
+
+  .search-icon {
+    width: 13px;
+    height: 13px;
+    border: 1.8px solid #7c8a9d;
+    border-radius: 50%;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .search-icon::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 1.8px;
+    background: #7c8a9d;
+    right: -4px;
+    bottom: -1px;
+    transform: rotate(45deg);
+    border-radius: 999px;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: 12px;
+    color: #475569;
+  }
+
+  .icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #475569;
+  }
+
+  .icon svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .bell-badge {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #dc2626;
+    border: 1px solid #ffffff;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22c1ee, #2563eb);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .toggle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 4px;
+    color: #334155;
+  }
+
+  .toggle {
+    width: 34px;
+    height: 18px;
+    border-radius: 999px;
+    background: #2563eb;
+    position: relative;
+  }
+
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 18px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
+  }
+
+  .tabsbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    padding: 0 0 0 66px;
+    border-bottom: 1px solid var(--border);
+    background: #ffffff;
+    font-size: 12px;
+  }
+
+  .app-tab {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    color: #334155;
+    padding-top: 2px;
+  }
+
+  .app-tab.active {
+    color: #0f172a;
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+
+  .ribbon {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 10px 0 58px;
+    border-bottom: 1px solid var(--border);
+    background: #ffffff;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ribbon-btn {
+    height: 30px;
+    border-radius: 16px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .ribbon-btn.primary {
+    height: 30px;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 0 14px;
+    border-radius: 999px;
+  }
+
+  .ribbon-btn.small {
+    width: 28px;
+    justify-content: center;
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 48px 290px 372px 1fr;
+    min-height: 0;
+  }
+
+  .rail,
+  .folders,
+  .list,
+  .reading {
+    min-height: 0;
+  }
+
+  .rail {
+    background: var(--rail);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+    gap: 6px;
+  }
+
+  .rail-item {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #516074;
+  }
+
+  .rail-item.active {
+    background: #e8f0ff;
+    color: #1d4ed8;
+  }
+
+  .rail-item svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .rail-spacer {
+    flex: 1;
+  }
+
+  .folders {
+    background: var(--folder-bg);
+    border-right: 1px solid var(--border);
+    padding: 8px 10px 8px 12px;
+    overflow: auto;
+    font-size: 12px;
+  }
+
+  .section {
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #334155;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .account-name {
+    font-size: 12px;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+
+  .folder-row {
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 5px 6px;
+    border-radius: 6px;
+    color: #334155;
+    min-height: 28px;
+  }
+
+  .folder-row.active {
+    background: #edf3ff;
+    color: #0f172a;
+    font-weight: 600;
+  }
+
+  .folder-count {
+    color: #64748b;
+    font-size: 12px;
+  }
+
+  .folder-link {
+    color: #2563eb;
+    font-size: 12px;
+    margin: 6px 0 0 24px;
+  }
+
+  .list {
+    background: #ffffff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .list-header {
+    padding: 8px 12px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .inbox-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .inbox-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .focus-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: #475569;
+  }
+
+  .focus-tabs {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .focus-tab.active {
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .filter-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+  }
+
+  .filter-tools svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .message-scroll {
+    overflow: auto;
+    padding: 0;
+  }
+
+  .group-label {
+    padding: 8px 12px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .mail-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    gap: 10px;
+    padding: 8px 12px 8px 14px;
+    border-top: 1px solid #f2f5f9;
+    background: #ffffff;
+  }
+
+  .mail-item.active {
+    background: var(--selected-mail);
+  }
+
+  .mail-item.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #2563eb;
+  }
+
+  .mail-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  .av-blue { background: linear-gradient(135deg, #22c1ee, #2563eb); }
+  .av-violet { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+  .av-green { background: linear-gradient(135deg, #10b981, #0f766e); }
+  .av-rose { background: linear-gradient(135deg, #fb7185, #e11d48); }
+  .av-slate { background: linear-gradient(135deg, #64748b, #334155); }
+
+  .mail-main {
+    min-width: 0;
+  }
+
+  .mail-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  .sender {
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .date {
+    color: #64748b;
+    white-space: nowrap;
+  }
+
+  .subject {
+    font-size: 12px;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+
+  .preview {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .reading {
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .reading-scroll {
+    overflow: auto;
+    padding: 12px 18px 14px 20px;
+  }
+
+  .reading-subject {
+    font-size: 27px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+
+  .summary-block {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+
+  .summary-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .summary-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .copilot-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #4f46e5, #2563eb 60%, #8b5cf6);
+    position: relative;
+  }
+
+  .copilot-icon::before,
+  .copilot-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 999px;
+  }
+
+  .copilot-icon::before {
+    width: 9px;
+    height: 2px;
+  }
+
+  .copilot-icon::after {
+    width: 2px;
+    height: 9px;
+  }
+
+  .summary-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ghost {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    border: 1px solid transparent;
+    font-size: 13px;
+  }
+
+  .summary-copy {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #334155;
+  }
+
+  .summary-copy p {
+    margin: 0 0 8px;
+  }
+
+  .summary-copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  .summary-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .action {
+    height: 30px;
+    border-radius: 999px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .action.primary {
+    border-color: #c7d7ff;
+    background: #edf4ff;
+    color: #1d4ed8;
+  }
+
+  .summary-meta {
+    margin-top: 10px;
+    font-size: 10px;
+    color: #64748b;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .local-perk {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+    border: 1px solid #c7d2fe;
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: #4338ca;
+    font-weight: 600;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .feedback {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 10px;
+  }
+
+  .feedback .ghost {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+  }
+
+  .message-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .sender-block {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .sender-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #22c1ee, #2563eb);
+  }
+
+  .sender-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .sender-line,
+  .to-line,
+  .time-line {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 1px;
+  }
+
+  .msg-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .msg-pill {
+    height: 26px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    color: #334155;
+    background: #ffffff;
+  }
+
+  .message-body {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #334155;
+  }
+
+  .message-body p {
+    margin: 0 0 10px;
+  }
+
+  .message-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 1450px) {
+    body {
+      padding: 8px;
+    }
+
+    .window {
+      width: 100%;
+      height: calc(100vh - 16px);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="topbar">
+      <div class="brand">
+        <div class="hamburger"><span></span></div>
+        <div>Outlook</div>
+      </div>
+      <div class="search-wrap">
+        <div class="search">
+          <div class="search-icon"></div>
+          <div>Search or ask Copilot</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="icon" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0v4l1.5 2.5H4.5L6 13.1Z"></path><path d="M10 18a2 2 0 0 0 4 0"></path></svg>
+          <div class="bell-badge"></div>
+        </div>
+        <div class="icon" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"></circle><path d="M19 12a7.6 7.6 0 0 0-.1-1.2l2-1.5-2-3.5-2.4 1a7.6 7.6 0 0 0-2-1.1l-.3-2.6h-4l-.3 2.6a7.6 7.6 0 0 0-2 1.1l-2.4-1-2 3.5 2 1.5A7.6 7.6 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.5 2.4-1a7.6 7.6 0 0 0 2 1.1l.3 2.6h4l.3-2.6a7.6 7.6 0 0 0 2-1.1l2.4 1 2-3.5-2-1.5c.1-.4.1-.8.1-1.2Z"></path></svg>
+        </div>
+        <div class="avatar">OH</div>
+        <div class="toggle-wrap">
+          <div>New Outlook</div>
+          <div class="toggle"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabsbar">
+      <div class="app-tab">File</div>
+      <div class="app-tab active">Home</div>
+      <div class="app-tab">View</div>
+      <div class="app-tab">Help</div>
+    </div>
+
+    <div class="ribbon">
+      <div class="ribbon-btn primary">New mail ▾</div>
+      <div class="ribbon-btn">Delete ▾</div>
+      <div class="ribbon-btn">Archive</div>
+      <div class="ribbon-btn">Report ▾</div>
+      <div class="ribbon-btn">Chat ▾</div>
+      <div class="ribbon-btn">Share to Teams</div>
+      <div class="ribbon-btn">Flag/Unflag ▾</div>
+      <div class="ribbon-btn">Pin/Unpin</div>
+      <div class="ribbon-btn">Snooze ▾</div>
+      <div class="ribbon-btn small">⤓</div>
+      <div class="ribbon-btn small">☷</div>
+      <div class="ribbon-btn small">↻</div>
+      <div class="ribbon-btn small">⋯</div>
+    </div>
+
+    <div class="workspace">
+      <div class="rail">
+        <div class="rail-item active" aria-label="Mail">
+          <svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z"></path><path d="m4 7 8 6 8-6"></path></svg>
+        </div>
+        <div class="rail-item" aria-label="Calendar">
+          <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3.8v3.4M16 3.8v3.4M4 9.5h16"></path></svg>
+        </div>
+        <div class="rail-item" aria-label="People">
+          <svg viewBox="0 0 24 24"><path d="M16.5 19a4.5 4.5 0 0 0-9 0"></path><circle cx="12" cy="9" r="3"></circle><path d="M19.5 18a3.5 3.5 0 0 0-3-3.5"></path></svg>
+        </div>
+        <div class="rail-item" aria-label="Apps">
+          <svg viewBox="0 0 24 24"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"></path></svg>
+        </div>
+        <div class="rail-spacer"></div>
+      </div>
+
+      <div class="folders">
+        <div class="section">
+          <div class="section-title"><span>Favorites</span><span>⌄</span></div>
+          <div class="folder-row active"><span>▸</span><span>Inbox</span><span class="folder-count">18</span></div>
+          <div class="folder-row"><span>•</span><span>Sent Items</span><span class="folder-count"></span></div>
+          <div class="folder-row"><span>•</span><span>Deleted Items</span><span class="folder-count">2</span></div>
+        </div>
+
+        <div class="section">
+          <div class="account-name">olivia.hale@northwindcreative.example</div>
+          <div class="folder-row active"><span>▾</span><span>Inbox</span><span class="folder-count">18</span></div>
+          <div class="folder-row"><span>•</span><span>Drafts</span><span class="folder-count"></span></div>
+          <div class="folder-row"><span>•</span><span>Sent Items</span><span class="folder-count"></span></div>
+          <div class="folder-row"><span>•</span><span>Deleted Items</span><span class="folder-count">2</span></div>
+          <div class="folder-row"><span>•</span><span>Archive</span><span class="folder-count"></span></div>
+          <div class="folder-row"><span>•</span><span>Conversation History</span><span class="folder-count"></span></div>
+          <div class="folder-row"><span>•</span><span>Junk Email</span><span class="folder-count"></span></div>
+          <div class="folder-row"><span>•</span><span>Notes</span><span class="folder-count"></span></div>
+          <div class="folder-row"><span>•</span><span>Outbox</span><span class="folder-count"></span></div>
+          <div class="folder-row"><span>•</span><span>RSS Feeds</span><span class="folder-count"></span></div>
+          <div class="folder-row"><span>•</span><span>Search Folders</span><span class="folder-count"></span></div>
+          <div class="folder-link">Go to Groups</div>
+          <div class="folder-link">Add account</div>
+        </div>
+      </div>
+
+      <div class="list">
+        <div class="list-header">
+          <div class="inbox-row">
+            <div class="inbox-title">Inbox</div>
+            <div class="filter-tools">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+              <svg viewBox="0 0 24 24"><path d="M7 7h10l-4 5v5l-2-1v-4z"></path></svg>
+            </div>
+          </div>
+          <div class="focus-row">
+            <div class="focus-tabs">
+              <div class="focus-tab active">Focused</div>
+              <div class="focus-tab">Other</div>
+            </div>
+            <div>Filter</div>
+          </div>
+        </div>
+
+        <div class="message-scroll">
+          <div class="group-label">Today</div>
+
+          <div class="mail-item active">
+            <div class="mail-avatar av-blue">JP</div>
+            <div class="mail-main">
+              <div class="mail-line"><span class="sender">Jordan Park</span><span class="date">11:18 AM</span></div>
+              <div class="subject">Q3 Campaign Brief Review</div>
+              <div class="preview">Sharing the Q3 campaign brief draft for feedback by Friday, with focus on the product launch story and partner enablement.</div>
+            </div>
+            <div></div>
+          </div>
+
+          <div class="mail-item">
+            <div class="mail-avatar av-violet">LN</div>
+            <div class="mail-main">
+              <div class="mail-line"><span class="sender">Lena Navarro</span><span class="date">10:42 AM</span></div>
+              <div class="subject">Event staffing notes</div>
+              <div class="preview">Updated staffing coverage for next week, plus a quick note on speaker room support.</div>
+            </div>
+            <div></div>
+          </div>
+
+          <div class="mail-item">
+            <div class="mail-avatar av-green">MS</div>
+            <div class="mail-main">
+              <div class="mail-line"><span class="sender">Mina Shah</span><span class="date">9:36 AM</span></div>
+              <div class="subject">Launch assets check</div>
+              <div class="preview">The revised hero visuals are ready, and the latest package is attached for review.</div>
+            </div>
+            <div></div>
+          </div>
+
+          <div class="group-label">Yesterday</div>
+
+          <div class="mail-item">
+            <div class="mail-avatar av-rose">AR</div>
+            <div class="mail-main">
+              <div class="mail-line"><span class="sender">Avery Reed</span><span class="date">4:18 PM</span></div>
+              <div class="subject">Creative review recap</div>
+              <div class="preview">Recap from the review, including the open points on placement and timing.</div>
+            </div>
+            <div></div>
+          </div>
+
+          <div class="mail-item">
+            <div class="mail-avatar av-slate">KT</div>
+            <div class="mail-main">
+              <div class="mail-line"><span class="sender">Kai Turner</span><span class="date">2:07 PM</span></div>
+              <div class="subject">Partner readiness review</div>
+              <div class="preview">Latest checklist for field enablement, partner materials, and readiness milestones.</div>
+            </div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reading">
+        <div class="reading-scroll">
+          <div class="reading-subject">Q3 Campaign Brief Review</div>
+
+          <div class="summary-block">
+            <div class="summary-head">
+              <div class="summary-title">
+                <div class="copilot-icon"></div>
+                <div>Summary by Copilot</div>
+              </div>
+              <div class="summary-actions">
+                <div class="ghost">⧉</div>
+                <div class="ghost">✕</div>
+              </div>
+            </div>
+
+            <div class="summary-copy">
+              <p>Jordan Park shared the draft Q3 campaign brief with the Marketing Team and asked for feedback by Friday so the next revision can be locked quickly. The note positions this round as a working review, with comments focused on clarity, priorities, and whether the brief is ready to guide downstream execution.</p>
+              <p>The draft centers on two themes: the product launch story and the partner enablement motion that supports it. Jordan is looking for input on whether those themes connect cleanly, whether the audience takeaway is sharp enough, and whether the brief gives creative and channel teams enough direction.</p>
+              <p>The email also signals that this version should help align messaging, support content, and field readiness before the next checkpoint. Feedback is expected to surface any storyline gaps, missing details, or places where the brief needs stronger guidance for launch and partner materials.</p>
+              <p>Once comments are collected, Jordan plans to fold them into an updated draft and send the next version back for follow-up review.</p>
+            </div>
+
+            <div class="summary-controls">
+              <div class="action primary">✦ Ask Copilot</div>
+            </div>
+
+            <div class="summary-meta">
+              <div>AI-generated content may be incorrect</div>
+              <div class="local-perk">✨ Summarized locally by your Copilot+ PC, saving your credits for complex tasks</div>
+            </div>
+
+            <div class="feedback">
+              <span>Was this useful?</span>
+              <div class="ghost">👍</div>
+              <div class="ghost">👎</div>
+            </div>
+          </div>
+
+          <div class="message-header">
+            <div class="sender-block">
+              <div class="sender-avatar">JP</div>
+              <div>
+                <div class="sender-name">Jordan Park</div>
+                <div class="sender-line">jordan.park@northwindcreative.example</div>
+                <div class="to-line">To: Marketing Team</div>
+                <div class="time-line">Today, 11:18 AM</div>
+              </div>
+            </div>
+            <div class="msg-actions">
+              <div class="msg-pill">Reply</div>
+              <div class="msg-pill">Reply all</div>
+              <div class="msg-pill">Forward</div>
+            </div>
+          </div>
+
+          <div class="message-body">
+            <p>Hi Team,</p>
+            <p>Sharing the latest draft of the Q3 campaign brief for review. This version pulls together the current thinking on the product launch story and the partner enablement workstream so we can align on the core narrative, channel approach, and support needs before the next checkpoint.</p>
+            <p>Please send feedback by Friday. I would especially value input on message clarity, launch priorities, and any gaps you see in the partner enablement storyline or supporting materials.</p>
+            <p>If anything feels off in the structure or the audience takeaway, please flag it now so I can tighten the brief before the next revision. Once comments are in, I will roll them into an updated draft and send it back for follow-up review.</p>
+            <p>Thanks,<br>Jordan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
